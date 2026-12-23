@@ -117,6 +117,7 @@ jobs:
       - name: Build APK
         run: |
           if [ -f debug.keystore ]; then mkdir -p ~/.android && cp debug.keystore ~/.android/debug.keystore && echo "Using fixed signing key"; fi
+          bash apply-fixes.sh
           npx cap sync android
           cd android
           chmod +x gradlew
